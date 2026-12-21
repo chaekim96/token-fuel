@@ -7,17 +7,29 @@ A live fuel gauge for your AI coding sessions. It shows how much of the context 
 
 Current version: v1.1
 
+## Install
+
+Requires macOS 13 or later and the Xcode command-line tools.
+
+```
+cd ~/token-fuel
+./build.sh
+open TokenFuel.app
+```
+
+On first launch it turns on **Launch at Login**, so it is always running. You can switch that off from the menu. If the app crashes it restarts itself. If you choose Quit, it stays off until your next login.
+
 ## Screenshots
 
-![TokenFuel floating over the desktop](docs/screenshots/in-context.png)
+![Token-Fuel's menu bar item and floating window on a Mac desktop, tracking a Codex chat and a Claude Code session.](docs/screenshots/in-context.png)
 
-TokenFuel in action: the menu bar item (gas pump, bar, percent left) and the floating window, live-tracking a Codex chat and a Claude Code session at the same time.
+Token-Fuel in action: the menu bar item (gas pump, bar, percent left) and the floating window, live-tracking a Codex chat and a Claude Code session at the same time.
 
-![Floating window](docs/screenshots/floating-window.png)
+![The floating window with one gauge row each for Claude Code and Codex.](docs/screenshots/floating-window.png)
 
 The floating window: one row per tool, with the session name, fuel level, percent and tokens left, estimated turns left, the last 12 turns and the last turn's size.
 
-![Menu bar](docs/screenshots/menu-bar.png)
+![The menu bar item showing a gas pump, a fuel bar and the percent left.](docs/screenshots/menu-bar.png)
 
 The menu bar item: the most recently active session at a glance.
 
@@ -50,18 +62,6 @@ The menu bar item: the most recently active session at a glance.
 - **Claude Code:** reads `~/.claude/projects/*/*.jsonl`. Context used is the input, cache-write and cache-read tokens of the latest main-conversation reply. The window is 1M for Opus 5 models, `[1m]` models, or any session that has passed 200k; otherwise it is 200k. A turn starts with each message you send.
 - **Codex:** reads `~/.codex/sessions/YYYY/MM/DD/*.jsonl`, any day folder, since a resumed chat keeps writing to its original file. Context used is Codex's own `last_token_usage.total_tokens`, and the window is Codex's own `model_context_window`. A turn starts at each `task_started` event. Sub-agent threads are skipped.
 - **Updates:** it checks every 2 seconds and only re-reads files that changed. It uses about 40MB of memory and close to 0% CPU.
-
-## Install
-
-Requires macOS 13 or later and the Xcode command-line tools.
-
-```
-cd ~/token-fuel
-./build.sh
-open TokenFuel.app
-```
-
-On first launch it turns on **Launch at Login**, so it is always running. You can switch that off from the menu. If the app crashes it restarts itself. If you choose Quit, it stays off until your next login.
 
 ## Uninstall
 
